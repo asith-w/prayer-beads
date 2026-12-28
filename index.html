@@ -338,19 +338,19 @@
 
   <main id="top">
     <!-- =====================================================================
-         3. SERENE, ULTRA-FAST HERO (Pure typography + lightweight inline SVG)
+         3. SERENE, ULTRA-FAST HERO (Copy + compact framed real collection photo)
          ===================================================================== -->
     <section class="relative overflow-hidden border-b border-hairline">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-12 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <!-- Copy Column -->
-          <div class="lg:col-span-8 max-w-2xl">
+          <div class="lg:col-span-7 max-w-2xl">
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-soft border border-gold/30 text-[11px] sm:text-xs font-medium tracking-[0.09em] uppercase text-[#7D632F] mb-5">
               <span class="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true"></span>
               <span>108-Bead Malas · Direct Import · Sri Lanka</span>
             </div>
 
-            <h1 class="font-serif text-[2.25rem] leading-[1.12] sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.015em] text-charcoal">
+            <h1 class="font-serif text-[2.2rem] leading-[1.12] sm:text-5xl lg:text-[3.35rem] font-semibold tracking-[-0.015em] text-charcoal">
               Authentic Natural Crystal Prayer Beads
             </h1>
 
@@ -392,26 +392,26 @@
             </p>
           </div>
 
-          <!-- Lightweight decorative inline SVG Mala Emblem (Desktop/Tablet) -->
-          <div class="hidden lg:flex lg:col-span-4 justify-end pr-2" aria-hidden="true">
-            <div class="relative w-64 h-64 rounded-full border border-hairline bg-white/70 grid place-items-center">
-              <svg viewBox="0 0 220 220" class="w-56 h-56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Outer 108-inspired dotted bead circle -->
-                <circle cx="110" cy="100" r="76" stroke="#4A5D4E" stroke-opacity="0.22" stroke-width="1"/>
-                <circle cx="110" cy="100" r="76" stroke="#4A5D4E" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="0.5 13.25"/>
-                <circle cx="110" cy="100" r="61" stroke="#C5A059" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2 4"/>
-                <!-- Guru bead & minimal tassel -->
-                <circle cx="110" cy="179" r="6.5" fill="#C5A059"/>
-                <path d="M107 186L100 207H120L113 186H107Z" fill="#4A5D4E" fill-opacity="0.16" stroke="#4A5D4E" stroke-width="1.2" stroke-linejoin="round"/>
-                <!-- Center subtle lotus -->
-                <g transform="translate(110 100)" stroke="#4A5D4E" stroke-width="1.35" stroke-linejoin="round">
-                  <path d="M0 -24C-6 -14 -6 -2 0 7C6 -2 6 -14 0 -24Z" fill="#EFF2EF"/>
-                  <path d="M0 7C-11 4 -19 -3 -22 -12C-13 -13 -5 -6 0 7Z" fill="#FAF9F6"/>
-                  <path d="M0 7C11 4 19 -3 22 -12C13 -13 5 -6 0 7Z" fill="#FAF9F6"/>
-                  <path d="M-16 14C-6 20 6 20 16 14" stroke="#C5A059" stroke-linecap="round"/>
-                </g>
-              </svg>
-            </div>
+          <!-- Compact Framed Real Collection Photo (Fast-loading eager image) -->
+          <div class="lg:col-span-5">
+            <figure class="m-0">
+              <div class="img-skeleton aspect-[4/3] rounded-3xl overflow-hidden border border-hairline bg-warm" id="showcase-frame">
+                <img
+                  id="showcase-image"
+                  src="images/collection-showcase.jpg"
+                  alt="Natural crystal 108-bead prayer malas with silk tassels laid on warm stone and linen"
+                  width="840"
+                  height="630"
+                  fetchpriority="high"
+                  decoding="async"
+                  class="product-img w-full h-full object-cover"
+                />
+              </div>
+              <figcaption class="mt-2.5 flex items-center justify-between gap-2 px-1 text-xs text-muted">
+                <span>Hand-checked 108-bead crystal malas</span>
+                <span class="text-[#7D632F] font-medium">Direct from China</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -497,25 +497,11 @@
     </section>
 
     <!-- =====================================================================
-         6. LIGHTWEIGHT CRAFT SHOWCASE (Lazy-loaded flatlay collection photo)
+         6. CRAFT & BEAD SIZE GUIDE (Clean editorial band — no duplicate photo)
          ===================================================================== -->
     <section id="craft" class="scroll-mt-20 bg-white border-y border-hairline py-12 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="grid md:grid-cols-12 gap-7 md:gap-10 items-center">
-          <div class="md:col-span-6">
-            <div class="img-skeleton aspect-[4/3] rounded-2xl overflow-hidden border border-hairline" id="showcase-frame">
-              <img
-                id="showcase-image"
-                src="images/collection-showcase.jpg"
-                alt="Curated collection of faceted crystal 108-bead prayer malas with silk tassels"
-                width="960"
-                height="720"
-                loading="lazy"
-                decoding="async"
-                class="product-img w-full h-full object-cover"
-              />
-            </div>
-          </div>
+        <div class="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
           <div class="md:col-span-6 space-y-4">
             <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-gold">Direct Sourcing &amp; Care</p>
             <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal leading-snug">
@@ -524,16 +510,6 @@
             <p class="text-sm sm:text-[0.95rem] leading-relaxed text-muted">
               Every strand is hand-checked before dispatch in Sri Lanka for bead clarity, smooth counting feel, and neatly finished silk tassels—suitable for personal mindfulness, home shrines, and ceremonial Pirith or temple offerings.
             </p>
-            <div class="grid grid-cols-2 gap-3 pt-2">
-              <div class="rounded-xl bg-alabaster border border-hairline p-3.5">
-                <p class="font-serif text-lg font-semibold text-charcoal">8mm</p>
-                <p class="text-xs text-muted mt-0.5">Lightweight · Wraps as a bracelet or compact mala</p>
-              </div>
-              <div class="rounded-xl bg-alabaster border border-hairline p-3.5">
-                <p class="font-serif text-lg font-semibold text-charcoal">10mm</p>
-                <p class="text-xs text-muted mt-0.5">Substantial feel · Ideal for chanting &amp; altar offerings</p>
-              </div>
-            </div>
             <div class="pt-1">
               <a
                 id="craft-whatsapp-link"
@@ -547,6 +523,25 @@
                   <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
                 </svg>
               </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 grid sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-alabaster border border-hairline p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-serif text-2xl font-semibold text-charcoal">8mm</span>
+                <span class="text-xs font-semibold text-sage tabular-nums">LKR 1,750</span>
+              </div>
+              <p class="text-sm font-medium text-charcoal">Daily Wear &amp; Japa</p>
+              <p class="text-xs text-muted mt-1 leading-relaxed">Lightweight 108-bead strand that wraps comfortably as a wrist bracelet or travels easily in a pouch.</p>
+            </div>
+            <div class="rounded-2xl bg-alabaster border border-hairline p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-serif text-2xl font-semibold text-charcoal">10mm</span>
+                <span class="text-xs font-semibold text-sage tabular-nums">LKR 2,750</span>
+              </div>
+              <p class="text-sm font-medium text-charcoal">Meditation &amp; Temples</p>
+              <p class="text-xs text-muted mt-1 leading-relaxed">Richer, substantial weight between the fingers—preferred for chanting, altars, and ceremonial offerings.</p>
             </div>
           </div>
         </div>
