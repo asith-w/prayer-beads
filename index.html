@@ -342,9 +342,9 @@
          ===================================================================== -->
     <section class="relative overflow-hidden border-b border-hairline">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-12 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <!-- Copy Column -->
-          <div class="lg:col-span-8 max-w-2xl">
+          <div class="lg:col-span-7 max-w-2xl">
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-soft border border-gold/30 text-[11px] sm:text-xs font-medium tracking-[0.09em] uppercase text-[#7D632F] mb-5">
               <span class="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true"></span>
               <span>108-Bead Malas · Direct Import · Sri Lanka</span>
@@ -392,25 +392,19 @@
             </p>
           </div>
 
-          <!-- Lightweight decorative inline SVG Mala Emblem (Desktop/Tablet) -->
-          <div class="hidden lg:flex lg:col-span-4 justify-end pr-2" aria-hidden="true">
-            <div class="relative w-64 h-64 rounded-full border border-hairline bg-white/70 grid place-items-center">
-              <svg viewBox="0 0 220 220" class="w-56 h-56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Outer 108-inspired dotted bead circle -->
-                <circle cx="110" cy="100" r="76" stroke="#4A5D4E" stroke-opacity="0.22" stroke-width="1"/>
-                <circle cx="110" cy="100" r="76" stroke="#4A5D4E" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="0.5 13.25"/>
-                <circle cx="110" cy="100" r="61" stroke="#C5A059" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2 4"/>
-                <!-- Guru bead & minimal tassel -->
-                <circle cx="110" cy="179" r="6.5" fill="#C5A059"/>
-                <path d="M107 186L100 207H120L113 186H107Z" fill="#4A5D4E" fill-opacity="0.16" stroke="#4A5D4E" stroke-width="1.2" stroke-linejoin="round"/>
-                <!-- Center subtle lotus -->
-                <g transform="translate(110 100)" stroke="#4A5D4E" stroke-width="1.35" stroke-linejoin="round">
-                  <path d="M0 -24C-6 -14 -6 -2 0 7C6 -2 6 -14 0 -24Z" fill="#EFF2EF"/>
-                  <path d="M0 7C-11 4 -19 -3 -22 -12C-13 -13 -5 -6 0 7Z" fill="#FAF9F6"/>
-                  <path d="M0 7C11 4 19 -3 22 -12C13 -13 5 -6 0 7Z" fill="#FAF9F6"/>
-                  <path d="M-16 14C-6 20 6 20 16 14" stroke="#C5A059" stroke-linecap="round"/>
-                </g>
-              </svg>
+          <!-- Hero Product Photo (Three faceted 108-bead malas) -->
+          <div class="lg:col-span-5">
+            <div class="img-skeleton aspect-[4/3] rounded-3xl overflow-hidden border border-hairline bg-warm">
+              <img
+                id="hero-image"
+                src="images/hero-malas.jpg"
+                alt="Three natural crystal 108-bead prayer malas in clear, green, and plum on warm linen"
+                width="900"
+                height="675"
+                fetchpriority="high"
+                decoding="async"
+                class="product-img w-full h-full object-cover"
+              />
             </div>
           </div>
         </div>
@@ -1081,6 +1075,24 @@
 
       const craftLink = document.getElementById("craft-whatsapp-link");
       if (craftLink) craftLink.href = buildWhatsAppUrl(bulkMsg);
+
+      // Hero image reveal & fallback
+      const heroImg = document.getElementById("hero-image");
+      if (heroImg) {
+        if (heroImg.complete) {
+          if (heroImg.naturalWidth > 0) {
+            handleImageLoad(heroImg);
+          } else {
+            handleImageError(heroImg, "Authentic Crystal Prayer Beads", "#4A5D4E");
+          }
+        } else {
+          heroImg.addEventListener("load", () => handleImageLoad(heroImg), { once: true });
+          heroImg.addEventListener("error", () =>
+            handleImageError(heroImg, "Authentic Crystal Prayer Beads", "#4A5D4E"),
+            { once: true }
+          );
+        }
+      }
 
       // Showcase image reveal & fallback
       const showcaseImg = document.getElementById("showcase-image");
