@@ -1,0 +1,30 @@
+{
+  "storeName": "Prayer Beads",
+  "countryLabel": "Sri Lanka",
+  "tagline": "Authentic natural crystal prayer beads imported directly from China for meditation, mindfulness, and sacred offerings across Sri Lanka.",
+  "whatsappNumber": "94770000000",
+  "currency": "LKR",
+  "currencySymbol": "LKR",
+  "beadCount": 108,
+  "defaultSize": "8mm",
+  "preloaderMaxMs": 2500,
+  "heroImage": "hero-malas.jpg",
+  "showcaseImage": "collection-showcase.jpg",
+  "defaultMessageTemplate": "Ayubowan {storeName}! I would like to place an order:\n\nProduct: {productName}\nBead Size: {size} ({beadCount} beads)\nUnit Price: {unitPrice}\nQuantity: {qty}\nSubtotal: {subtotal}\nDelivery ({deliveryZone}): {deliveryFee}\nGrand Total: {grandTotal}{customerDetails}\n\nPlease confirm availability and payment option (Cash on Delivery / Bank Transfer). Thank you!",
+  "generalInquiryTemplate": "Ayubowan {storeName}! I would like to inquire about your natural crystal {beadCount}-bead prayer malas.",
+  "bulkInquiryTemplate": "Ayubowan {storeName}! I would like to inquire about bulk / temple orders for your natural crystal prayer beads.",
+  "deliveryZones": [
+    {
+      "id": "colombo",
+      "label": "Colombo & Suburbs",
+      "fee": 350,
+      "eta": "1–2 working days"
+    },
+    {
+      "id": "outstation",
+      "label": "Outstation / Islandwide",
+      "fee": 450,
+      "eta": "2–4 working days"
+    }
+  ]
+}

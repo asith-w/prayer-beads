@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -7,281 +7,25 @@
   <meta name="description" content="Authentic natural crystal 108-bead prayer malas imported directly from China to Sri Lanka for meditation, mindfulness, and temple offerings. Islandwide delivery via WhatsApp." />
   <title>Prayer Beads Sri Lanka — Authentic Natural Crystal 108-Bead Malas</title>
 
-  <!-- Lightweight favicons matching the lotus & mala emblem -->
+  <!-- Favicons (served from public/) -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 
-  <!-- Fast font preconnect with display=swap and reliable system fallbacks -->
+  <!-- Fonts with display=swap and system fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
 
-  <!-- Critical inline CSS: loads instantaneously before Tailwind CDN or fonts -->
-  <style>
-    :root {
-      --bg-alabaster: #FAF9F6;
-      --bg-surface: #FFFFFF;
-      --bg-soft: #F3F0E9;
-      --text-charcoal: #1F2421;
-      --text-muted: #555D57;
-      --accent-sage: #4A5D4E;
-      --accent-sage-dark: #3A4B3E;
-      --accent-sage-tint: #EFF2EF;
-      --accent-gold: #C5A059;
-      --border-warm: #E8E3D9;
-      --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    html, body {
-      background-color: var(--bg-alabaster);
-      color: var(--text-charcoal);
-      font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      margin: 0;
-      padding: 0;
-    }
-
-    .font-serif-display {
-      font-family: var(--font-serif);
-    }
-
-    /* =====================================================================
-       Branded CSS-only Preloader (zero JS/GIF overhead)
-       ===================================================================== */
-    #page-preloader {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      background-color: var(--bg-alabaster);
-      opacity: 1;
-      visibility: visible;
-      transition: opacity 0.42s ease, visibility 0.42s ease;
-    }
-
-    #page-preloader.is-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .preloader-emblem {
-      position: relative;
-      width: 68px;
-      height: 68px;
-      display: grid;
-      place-items: center;
-      color: var(--accent-sage);
-      animation: gentlePulse 1.9s ease-in-out infinite;
-    }
-
-    .preloader-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      border: 1.5px solid rgba(197, 160, 89, 0.35);
-      border-top-color: var(--accent-gold);
-      animation: slowSpin 2.4s linear infinite;
-    }
-
-    .preloader-brand {
-      font-family: var(--font-serif);
-      font-size: 1.375rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--text-charcoal);
-      margin: 0;
-    }
-
-    .preloader-text {
-      font-family: var(--font-sans);
-      font-size: 0.8125rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    @keyframes gentlePulse {
-      0%, 100% { transform: scale(0.95); opacity: 0.82; }
-      50% { transform: scale(1.04); opacity: 1; }
-    }
-
-    @keyframes slowSpin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* =====================================================================
-       Image Skeleton Shimmer & Smooth Reveal (Zero Layout Shift)
-       ===================================================================== */
-    .img-skeleton {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(
-        105deg,
-        #F0EDE6 25%,
-        #F7F5F0 45%,
-        #ECE8DF 65%,
-        #F0EDE6 85%
-      );
-      background-size: 220% 100%;
-      animation: shimmerSweep 1.6s linear infinite;
-    }
-
-    .img-skeleton.is-loaded,
-    .img-skeleton.is-fallback {
-      animation: none;
-      background: #F2EFE9;
-    }
-
-    @keyframes shimmerSweep {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
-    .product-img {
-      opacity: 0;
-      transition: opacity 0.35s ease, transform 0.45s ease;
-    }
-
-    .product-img.is-visible {
-      opacity: 1;
-    }
-
-    /* Native FAQ Accordion refinement */
-    details.faq-item > summary {
-      list-style: none;
-      cursor: pointer;
-    }
-    details.faq-item > summary::-webkit-details-marker {
-      display: none;
-    }
-    details.faq-item .faq-plus {
-      transition: transform 0.22s ease;
-    }
-    details.faq-item[open] .faq-plus {
-      transform: rotate(45deg);
-    }
-
-    /* Slide-up Drawer / Modal transitions (GPU-friendly transform/opacity only) */
-    #order-modal {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.24s ease, visibility 0.24s ease;
-    }
-    #order-modal.is-open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-    #order-sheet {
-      transform: translateY(100%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #order-modal.is-open #order-sheet {
-      transform: translateY(0);
-    }
-    @media (min-width: 640px) {
-      #order-sheet {
-        transform: translateY(18px) scale(0.985);
-      }
-      #order-modal.is-open #order-sheet {
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    /* Custom subtle gold-bordered radio card highlight */
-    .delivery-option input:checked + .delivery-card {
-      border-color: var(--accent-sage);
-      background-color: var(--accent-sage-tint);
-      box-shadow: inset 0 0 0 1px var(--accent-sage);
-    }
-    .delivery-option input:checked + .delivery-card .radio-dot {
-      border-color: var(--accent-sage);
-      background-color: var(--accent-sage);
-      box-shadow: inset 0 0 0 3px #FFFFFF;
-    }
-
-    /* Safe-area spacing for phones with gesture bars */
-    .safe-pb {
-      padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
-    }
-
-    /* Tabular numerals for stable price updates */
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-
-    /* Accessible keyboard focus ring */
-    :focus-visible {
-      outline: 2px solid var(--accent-gold);
-      outline-offset: 2px;
-    }
-
-    /* Subtle tactile press feedback on mobile */
-    .tap-press:active {
-      transform: scale(0.985);
-    }
-  </style>
-
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            alabaster: '#FAF9F6',
-            surface: '#FFFFFF',
-            warm: '#F3F0E9',
-            charcoal: '#1F2421',
-            muted: '#555D57',
-            sage: {
-              DEFAULT: '#4A5D4E',
-              dark: '#3A4B3E',
-              tint: '#EFF2EF',
-            },
-            gold: {
-              DEFAULT: '#C5A059',
-              soft: '#F6F0E3',
-            },
-            hairline: '#E8E3D9',
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', '"Times New Roman"', 'serif'],
-            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <!-- App Stylesheet & Module Entry -->
+  <link rel="stylesheet" href="./src/css/style.css" />
+  <script type="module" src="./src/js/main.js"></script>
 </head>
-<body class="bg-alabaster text-charcoal font-sans antialiased selection:bg-gold/25 selection:text-charcoal">
-
-  <!-- =======================================================================
-       1. BRANDED LIGHTWEIGHT PRELOADER (CSS-only + 2.5s safety fallback)
-       ======================================================================= -->
+<body>
+  <!-- 1. Branded Lightweight Preloader -->
   <div id="page-preloader" role="status" aria-live="polite" aria-label="Loading store">
     <div class="preloader-emblem" aria-hidden="true">
       <div class="preloader-ring"></div>
-      <!-- Minimal lotus / bead circle icon -->
       <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M18 7.5C15.7 11.4 15.7 16.5 18 20.5C20.3 16.5 20.3 11.4 18 7.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
         <path d="M18 20.5C13.6 19.6 10 16.8 8.3 12.8C12.3 12.2 15.9 15.1 18 20.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
@@ -294,31 +38,27 @@
     <p class="preloader-text">Loading collection...</p>
   </div>
 
-  <!-- =======================================================================
-       2. COMPACT STICKY HEADER (No heavy blur filters for mobile smoothness)
-       ======================================================================= -->
-  <header class="sticky top-0 z-40 bg-alabaster/[0.97] border-b border-hairline">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand Identity -->
-      <a href="#top" class="inline-flex items-center gap-2.5 min-h-[44px] pr-2 group">
-        <svg width="38" height="38" class="w-9 h-9 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="gt" x1="16" y1="14" x2="32" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFDF5"/><stop offset="48%" stop-color="#F7E3AC"/><stop offset="100%" stop-color="#D4A64E"/></linearGradient></defs><polygon points="24.0,3.5 36.0,7.4 28.5,10.2" fill="#FCF0CC" stroke="#9C7327" stroke-width="0.45" stroke-linejoin="round"/><polygon points="24.0,3.5 28.5,10.2 19.5,10.2" fill="#FFF7DF" stroke="#A77E2E" stroke-width="0.45" stroke-linejoin="round"/><polygon points="24.0,15.6 28.5,10.2 19.5,10.2" fill="#FFF4D4" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="24.0,15.6 28.9,17.2 28.5,10.2" fill="#F5E1A9" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="36.0,7.4 43.5,17.7 35.7,15.5" fill="#F2DAA0" stroke="#9C7327" stroke-width="0.45" stroke-linejoin="round"/><polygon points="36.0,7.4 35.7,15.5 28.5,10.2" fill="#F5E1A9" stroke="#A77E2E" stroke-width="0.45" stroke-linejoin="round"/><polygon points="28.9,17.2 35.7,15.5 28.5,10.2" fill="#EED38E" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="28.9,17.2 32.0,21.4 35.7,15.5" fill="#DCBA6A" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="43.5,17.7 43.5,30.3 38.5,24.0" fill="#DFB968" stroke="#9C7327" stroke-width="0.45" stroke-linejoin="round"/><polygon points="43.5,17.7 38.5,24.0 35.7,15.5" fill="#DCBA6A" stroke="#A77E2E" stroke-width="0.45" stroke-linejoin="round"/><polygon points="32.0,21.4 38.5,24.0 35.7,15.5" fill="#D1A64E" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="32.0,21.4 32.0,26.6 38.5,24.0" fill="#BE913B" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="43.5,30.3 36.0,40.6 35.7,32.5" fill="#C6983F" stroke="#9C7327" stroke-width="0.45" stroke-linejoin="round"/><polygon points="43.5,30.3 35.7,32.5 38.5,24.0" fill="#BE913B" stroke="#A77E2E" stroke-width="0.45" stroke-linejoin="round"/><polygon points="32.0,26.6 35.7,32.5 38.5,24.0" fill="#B38632" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="32.0,26.6 28.9,30.8 35.7,32.5" fill="#A47728" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="36.0,40.6 24.0,44.5 28.5,37.8" fill="#AA7B2A" stroke="#9C7327" stroke-width="0.45" stroke-linejoin="round"/><polygon points="36.0,40.6 28.5,37.8 35.7,32.5" fill="#A47728" stroke="#A77E2E" stroke-width="0.45" stroke-linejoin="round"/><polygon points="28.9,30.8 28.5,37.8 35.7,32.5" fill="#9E7227" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="28.9,30.8 24.0,32.4 28.5,37.8" fill="#AD802E" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="24.0,44.5 12.0,40.6 19.5,37.8" fill="#9A6E23" stroke="#9C7327" stroke-width="0.45" stroke-linejoin="round"/><polygon points="24.0,44.5 19.5,37.8 28.5,37.8" fill="#AD802E" stroke="#A77E2E" stroke-width="0.45" stroke-linejoin="round"/><polygon points="24.0,32.4 19.5,37.8 28.5,37.8" fill="#B58733" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="24.0,32.4 19.1,30.8 19.5,37.8" fill="#C79B46" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="12.0,40.6 4.5,30.3 12.3,32.5" fill="#B18330" stroke="#9C7327" stroke-width="0.45" stroke-linejoin="round"/><polygon points="12.0,40.6 12.3,32.5 19.5,37.8" fill="#C79B46" stroke="#A77E2E" stroke-width="0.45" stroke-linejoin="round"/><polygon points="19.1,30.8 12.3,32.5 19.5,37.8" fill="#D0A54D" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="19.1,30.8 16.0,26.6 12.3,32.5" fill="#E5C474" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="4.5,30.3 4.5,17.7 9.5,24.0" fill="#CFA44E" stroke="#9C7327" stroke-width="0.45" stroke-linejoin="round"/><polygon points="4.5,30.3 9.5,24.0 12.3,32.5" fill="#E5C474" stroke="#A77E2E" stroke-width="0.45" stroke-linejoin="round"/><polygon points="16.0,26.6 9.5,24.0 12.3,32.5" fill="#ECCE82" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="16.0,26.6 16.0,21.4 9.5,24.0" fill="#F9E8B5" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="4.5,17.7 12.0,7.4 12.3,15.5" fill="#E8C97B" stroke="#9C7327" stroke-width="0.45" stroke-linejoin="round"/><polygon points="4.5,17.7 12.3,15.5 9.5,24.0" fill="#F9E8B5" stroke="#A77E2E" stroke-width="0.45" stroke-linejoin="round"/><polygon points="16.0,21.4 12.3,15.5 9.5,24.0" fill="#FBEBB9" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="16.0,21.4 19.1,17.2 12.3,15.5" fill="#FFF9E6" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="12.0,7.4 24.0,3.5 19.5,10.2" fill="#FAF0CE" stroke="#9C7327" stroke-width="0.45" stroke-linejoin="round"/><polygon points="12.0,7.4 19.5,10.2 12.3,15.5" fill="#FFF9E6" stroke="#A77E2E" stroke-width="0.45" stroke-linejoin="round"/><polygon points="19.1,17.2 19.5,10.2 12.3,15.5" fill="#FFF8E0" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="19.1,17.2 24.0,15.6 19.5,10.2" fill="#FFF7DF" stroke="#B28836" stroke-width="0.4" stroke-linejoin="round"/><polygon points="24.0,15.6 28.9,17.2 32.0,21.4 32.0,26.6 28.9,30.8 24.0,32.4 19.1,30.8 16.0,26.6 16.0,21.4 19.1,17.2" fill="url(#gt)" stroke="#9C7327" stroke-width="0.55" stroke-linejoin="round"/><polygon points="24.0,3.5 36.0,7.4 43.5,17.7 43.5,30.3 36.0,40.6 24.0,44.5 12.0,40.6 4.5,30.3 4.5,17.7 12.0,7.4" fill="none" stroke="#8C6520" stroke-width="1.05" stroke-linejoin="round"/></svg>
-        <span class="leading-tight">
-          <span class="block font-serif text-lg sm:text-[1.2rem] font-semibold tracking-[0.01em] text-charcoal" data-store-name>Prayer Beads</span>
-          <span class="hidden sm:block text-[10px] uppercase tracking-[0.14em] text-muted">Sri Lanka</span>
+  <!-- 2. Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link">
+        <img src="./src/assets/images/logo.svg" alt="" width="38" height="38" class="brand-logo" aria-hidden="true" />
+        <span class="brand-text">
+          <span class="brand-name" data-store-name>Prayer Beads</span>
+          <span class="brand-country" data-country-label>Sri Lanka</span>
         </span>
       </a>
 
-      <!-- Minimal Navigation -->
-      <nav aria-label="Primary" class="flex items-center gap-1 sm:gap-5">
-        <a href="#collection" class="hidden md:inline-flex items-center min-h-[44px] px-1 text-sm text-muted hover:text-charcoal transition-colors">Collection</a>
-        <a href="#craft" class="hidden md:inline-flex items-center min-h-[44px] px-1 text-sm text-muted hover:text-charcoal transition-colors">Craft &amp; Quality</a>
-        <a href="#faq" class="hidden md:inline-flex items-center min-h-[44px] px-1 text-sm text-muted hover:text-charcoal transition-colors">FAQ</a>
+      <nav aria-label="Primary" class="site-nav">
+        <a href="#collection" class="nav-link">Collection</a>
+        <a href="#craft" class="nav-link">Craft &amp; Quality</a>
+        <a href="#faq" class="nav-link">FAQ</a>
         <a
           id="header-whatsapp-btn"
           href="#collection"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 min-h-[44px] px-3.5 sm:px-4 rounded-full bg-sage text-white text-xs sm:text-sm font-medium hover:bg-sage-dark transition-colors tap-press whitespace-nowrap"
+          class="btn btn-primary btn-header tap-press"
           aria-label="Chat on WhatsApp"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -331,73 +71,61 @@
   </header>
 
   <main id="top">
-    <!-- =====================================================================
-         3. SERENE, ULTRA-FAST HERO (Pure typography + lightweight inline SVG)
-         ===================================================================== -->
-    <section class="relative overflow-hidden border-b border-hairline">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-12 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20">
-        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <!-- Copy Column -->
-          <div class="lg:col-span-7 max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-soft border border-gold/30 text-[11px] sm:text-xs font-medium tracking-[0.09em] uppercase text-[#7D632F] mb-5">
-              <span class="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true"></span>
+    <!-- 3. Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow-pill">
+              <span class="dot" aria-hidden="true"></span>
               <span>108-Bead Malas · Direct Import · Sri Lanka</span>
             </div>
 
-            <h1 class="font-serif text-[2.25rem] leading-[1.12] sm:text-5xl lg:text-[3.5rem] font-semibold tracking-[-0.015em] text-charcoal">
-              Authentic Natural Crystal Prayer Beads
-            </h1>
+            <h1 class="hero-title">Authentic Natural Crystal Prayer Beads</h1>
 
-            <p class="mt-4 sm:mt-5 text-base sm:text-lg leading-relaxed text-muted max-w-xl">
+            <p class="hero-subtitle">
               Imported directly from China for meditation, mindfulness, and temple offerings
             </p>
 
-            <div class="mt-7 sm:mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="#collection"
-                class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full bg-sage text-white text-sm sm:text-[0.95rem] font-medium hover:bg-sage-dark transition-colors tap-press"
-              >
+            <div class="hero-actions">
+              <a href="#collection" class="btn btn-primary btn-hero tap-press">
                 <span>Shop Collection</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
                 </svg>
               </a>
-              <a
-                href="#faq"
-                class="inline-flex items-center justify-center min-h-[48px] px-5 rounded-full border border-hairline bg-white text-charcoal text-sm font-medium hover:border-gold/70 transition-colors tap-press"
-              >
+              <a href="#faq" class="btn btn-outline btn-hero-secondary tap-press">
                 Temple &amp; Bulk Orders
               </a>
             </div>
 
-            <p class="mt-5 text-xs sm:text-[0.8125rem] text-muted flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-sage/70" aria-hidden="true"></span>
-                8mm · <strong class="font-medium text-charcoal tabular-nums">LKR 1,750</strong>
+            <p class="hero-meta" id="hero-price-summary">
+              <span class="hero-meta-item">
+                <span class="dot dot-sage" aria-hidden="true"></span>
+                8mm · <strong class="tabular-nums">LKR 1,750</strong>
               </span>
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true"></span>
-                10mm · <strong class="font-medium text-charcoal tabular-nums">LKR 2,750</strong>
+              <span class="hero-meta-item">
+                <span class="dot" aria-hidden="true"></span>
+                10mm · <strong class="tabular-nums">LKR 2,750</strong>
               </span>
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-sage/70" aria-hidden="true"></span>
+              <span class="hero-meta-item">
+                <span class="dot dot-sage" aria-hidden="true"></span>
                 No card needed · Order via WhatsApp only
               </span>
             </p>
           </div>
 
-          <!-- Hero Product Photo (Three faceted 108-bead malas) -->
-          <div class="lg:col-span-5">
-            <div class="img-skeleton aspect-[4/3] rounded-3xl overflow-hidden border border-hairline bg-warm">
+          <div class="hero-media">
+            <div class="img-skeleton hero-media-frame">
               <img
                 id="hero-image"
-                src="images/hero-malas.jpg"
+                src="./src/assets/images/hero-malas.jpg"
                 alt="Three natural crystal 108-bead prayer malas in clear, green, and plum on warm linen"
                 width="900"
                 height="675"
                 fetchpriority="high"
                 decoding="async"
-                class="product-img w-full h-full object-cover"
+                class="product-img"
               />
             </div>
           </div>
@@ -405,43 +133,38 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         4. 3-COLUMN TRUST STRIP
-         ===================================================================== -->
-    <section aria-label="Store promises" class="bg-white border-b border-hairline">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-          <!-- Trust 1 -->
-          <div class="flex items-start gap-3.5">
-            <div class="w-10 h-10 rounded-full bg-sage-tint border border-sage/15 text-sage grid place-items-center shrink-0">
+    <!-- 4. Trust Strip -->
+    <section aria-label="Store promises" class="trust-strip">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon trust-icon-sage">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="12 2 19 8.5 16.5 21 7.5 21 5 8.5 12 2"/>
                 <path d="M5 8.5h14"/><path d="M12 2v19"/>
               </svg>
             </div>
             <div>
-              <h2 class="text-sm font-semibold text-charcoal">100% Real Natural Crystal</h2>
-              <p class="mt-0.5 text-xs sm:text-[0.8125rem] text-muted leading-relaxed">Direct import from China</p>
+              <h2 class="trust-title">100% Real Natural Crystal</h2>
+              <p class="trust-desc">Direct import from China</p>
             </div>
           </div>
 
-          <!-- Trust 2 -->
-          <div class="flex items-start gap-3.5 md:border-l md:border-hairline md:pl-8">
-            <div class="w-10 h-10 rounded-full bg-gold-soft border border-gold/25 text-[#9A7835] grid place-items-center shrink-0">
+          <div class="trust-item trust-item-divided">
+            <div class="trust-icon trust-icon-gold">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="11" r="7" stroke-dasharray="1 3.4" stroke-width="2.1"/>
                 <path d="M12 18v3.5"/>
               </svg>
             </div>
             <div>
-              <h2 class="text-sm font-semibold text-charcoal">For Meditation &amp; Temples</h2>
-              <p class="mt-0.5 text-xs sm:text-[0.8125rem] text-muted leading-relaxed">Traditional spiritual craftsmanship</p>
+              <h2 class="trust-title">For Meditation &amp; Temples</h2>
+              <p class="trust-desc">Traditional spiritual craftsmanship</p>
             </div>
           </div>
 
-          <!-- Trust 3 -->
-          <div class="flex items-start gap-3.5 md:border-l md:border-hairline md:pl-8">
-            <div class="w-10 h-10 rounded-full bg-sage-tint border border-sage/15 text-sage grid place-items-center shrink-0">
+          <div class="trust-item trust-item-divided">
+            <div class="trust-icon trust-icon-sage">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="6" width="13" height="11" rx="1.5"/>
                 <path d="M15 9.5h3.5l3.5 3.5V17h-7V9.5Z"/>
@@ -449,86 +172,94 @@
               </svg>
             </div>
             <div>
-              <h2 class="text-sm font-semibold text-charcoal">Islandwide Delivery</h2>
-              <p class="mt-0.5 text-xs sm:text-[0.8125rem] text-muted leading-relaxed">No card needed · Cash on Delivery / Bank Transfer via WhatsApp</p>
+              <h2 class="trust-title">Islandwide Delivery</h2>
+              <p class="trust-desc">No card needed · Cash on Delivery / Bank Transfer via WhatsApp</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =====================================================================
-         5. PRODUCT CATALOG (6 Crystal Prayer Bead Products)
-         Rendered dynamically from STORE_CONFIG for effortless maintenance
-         ===================================================================== -->
-    <section id="collection" class="scroll-mt-20 py-12 sm:py-16 lg:py-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+    <!-- 5. Product Catalog (JSON-driven with Category & Size Filters) -->
+    <section id="collection" class="scroll-section catalog-section">
+      <div class="container">
+        <div class="section-header">
           <div>
-            <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-gold mb-2">Sacred Collection</p>
-            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal leading-tight">108-Bead Crystal Malas</h2>
+            <p class="section-eyebrow">Sacred Collection</p>
+            <h2 class="section-title">108-Bead Crystal Malas</h2>
           </div>
-          <p class="text-sm text-muted max-w-sm">
-            No cart or card payment required — choose <strong class="font-medium text-charcoal">8mm</strong> or <strong class="font-medium text-charcoal">10mm</strong> and order directly via WhatsApp.
+          <p class="section-note">
+            No cart or card payment required — choose <strong>8mm</strong> or <strong>10mm</strong> and order directly via WhatsApp.
           </p>
         </div>
 
-        <!-- Frameless Product Grid (No boxed cards): 1 col mobile, 2 col tablet, 3 col desktop -->
-        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 sm:gap-x-8 sm:gap-y-12">
-          <!-- Products injected by JavaScript from STORE_CONFIG -->
+        <!-- Filters populated dynamically from products.json -->
+        <div class="filter-bar" aria-label="Filter products">
+          <div class="filter-group">
+            <span class="filter-label">Category</span>
+            <div id="category-filters" class="filter-pills" role="group" aria-label="Filter by category"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Size</span>
+            <div id="size-filters" class="filter-pills" role="group" aria-label="Filter by bead size"></div>
+          </div>
+          <div class="filter-meta">
+            <span id="filter-count" aria-live="polite"></span>
+            <button id="filter-reset-btn" type="button" class="filter-reset" hidden>Reset</button>
+          </div>
         </div>
 
-        <p class="mt-10 text-center text-xs text-muted">
-          Orders are placed only via WhatsApp · No card payment needed · Delivery fee applies (Colombo &amp; Suburbs +LKR 350 / Outstation +LKR 450)
+        <div id="product-grid" class="product-grid">
+          <!-- Products rendered dynamically by src/js/main.js -->
+        </div>
+
+        <p class="catalog-footnote" id="catalog-footnote">
+          Orders are placed only via WhatsApp · No card payment needed · Delivery fee applies
         </p>
       </div>
     </section>
 
-    <!-- =====================================================================
-         6. LIGHTWEIGHT CRAFT SHOWCASE (Lazy-loaded flatlay collection photo)
-         ===================================================================== -->
-    <section id="craft" class="scroll-mt-20 bg-white border-y border-hairline py-12 sm:py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="grid md:grid-cols-12 gap-7 md:gap-10 items-center">
-          <div class="md:col-span-6">
-            <div class="img-skeleton aspect-[4/3] rounded-2xl overflow-hidden border border-hairline" id="showcase-frame">
+    <!-- 6. Craft & Quality Showcase -->
+    <section id="craft" class="scroll-section craft-section">
+      <div class="container">
+        <div class="craft-grid">
+          <div class="craft-media">
+            <div class="img-skeleton craft-media-frame" id="showcase-frame">
               <img
                 id="showcase-image"
-                src="images/collection-showcase.jpg"
+                src="./src/assets/images/collection-showcase.jpg"
                 alt="Curated collection of faceted crystal 108-bead prayer malas with silk tassels"
                 width="960"
                 height="720"
                 loading="lazy"
                 decoding="async"
-                class="product-img w-full h-full object-cover"
+                class="product-img"
               />
             </div>
           </div>
-          <div class="md:col-span-6 space-y-4">
-            <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-gold">Direct Sourcing &amp; Care</p>
-            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal leading-snug">
-              Thoughtfully strung for calm, daily practice
-            </h2>
-            <p class="text-sm sm:text-[0.95rem] leading-relaxed text-muted">
+          <div class="craft-copy">
+            <p class="section-eyebrow">Direct Sourcing &amp; Care</p>
+            <h2 class="craft-title">Thoughtfully strung for calm, daily practice</h2>
+            <p class="craft-desc">
               Every strand is hand-checked before dispatch in Sri Lanka for bead clarity, smooth counting feel, and neatly finished silk tassels—suitable for personal mindfulness, home shrines, and ceremonial Pirith or temple offerings.
             </p>
-            <div class="grid grid-cols-2 gap-3 pt-2">
-              <div class="rounded-xl bg-alabaster border border-hairline p-3.5">
-                <p class="font-serif text-lg font-semibold text-charcoal">8mm</p>
-                <p class="text-xs text-muted mt-0.5">Lightweight · Wraps as a bracelet or compact mala</p>
+            <div class="craft-sizes">
+              <div class="craft-size-card">
+                <p class="craft-size-title">8mm</p>
+                <p class="craft-size-desc">Lightweight · Wraps as a bracelet or compact mala</p>
               </div>
-              <div class="rounded-xl bg-alabaster border border-hairline p-3.5">
-                <p class="font-serif text-lg font-semibold text-charcoal">10mm</p>
-                <p class="text-xs text-muted mt-0.5">Substantial feel · Ideal for chanting &amp; altar offerings</p>
+              <div class="craft-size-card">
+                <p class="craft-size-title">10mm</p>
+                <p class="craft-size-desc">Substantial feel · Ideal for chanting &amp; altar offerings</p>
               </div>
             </div>
-            <div class="pt-1">
+            <div>
               <a
                 id="craft-whatsapp-link"
                 href="#collection"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-sage hover:text-sage-dark transition-colors"
+                class="text-link-sage"
               >
                 <span>Inquire about temple / bulk sets on WhatsApp</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -541,69 +272,67 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         7. NATIVE HTML <details>/<summary> FAQ ACCORDION (Zero JS overhead)
-         ===================================================================== -->
-    <section id="faq" class="scroll-mt-20 py-12 sm:py-16 lg:py-20">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-8 sm:mb-10">
-          <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-gold mb-2">Common Questions</p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">Frequently Asked Questions</h2>
+    <!-- 7. FAQ Accordion -->
+    <section id="faq" class="scroll-section faq-section">
+      <div class="container-narrow">
+        <div class="faq-header">
+          <p class="section-eyebrow">Common Questions</p>
+          <h2 class="section-title">Frequently Asked Questions</h2>
         </div>
 
-        <div class="space-y-3">
-          <details class="faq-item group rounded-2xl bg-white border border-hairline overflow-hidden" open>
-            <summary class="flex items-center justify-between gap-4 min-h-[56px] px-5 py-4 text-left font-medium text-[0.95rem] text-charcoal hover:bg-alabaster/70 transition-colors">
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
               <span>Are these real crystals?</span>
-              <span class="faq-plus w-7 h-7 rounded-full border border-hairline grid place-items-center text-sage shrink-0" aria-hidden="true">
+              <span class="faq-plus" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                   <path d="M12 5v14"/><path d="M5 12h14"/>
                 </svg>
               </span>
             </summary>
-            <div class="px-5 pb-5 pt-0.5 text-sm leading-relaxed text-muted border-t border-hairline/60">
+            <div class="faq-answer">
               Yes. Each mala is imported directly from trusted crystal bead suppliers in China and inspected for natural coolness, weight, and fine finish before shipping. Because genuine natural stones form organically, subtle variations in hue, translucency, or tiny inclusions are normal and make each strand unique.
             </div>
           </details>
 
-          <details class="faq-item group rounded-2xl bg-white border border-hairline overflow-hidden">
-            <summary class="flex items-center justify-between gap-4 min-h-[56px] px-5 py-4 text-left font-medium text-[0.95rem] text-charcoal hover:bg-alabaster/70 transition-colors">
+          <details class="faq-item">
+            <summary>
               <span>How to choose between 8mm and 10mm?</span>
-              <span class="faq-plus w-7 h-7 rounded-full border border-hairline grid place-items-center text-sage shrink-0" aria-hidden="true">
+              <span class="faq-plus" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                   <path d="M12 5v14"/><path d="M5 12h14"/>
                 </svg>
               </span>
             </summary>
-            <div class="px-5 pb-5 pt-0.5 text-sm leading-relaxed text-muted border-t border-hairline/60">
-              Choose <strong class="font-medium text-charcoal">8mm (LKR 1,750)</strong> if you prefer a lighter, finer bead for everyday wear, travel, or smaller hands. Choose <strong class="font-medium text-charcoal">10mm (LKR 2,750)</strong> for a richer weight and tactile grip between your thumb and fingers during seated meditation, chanting, or dignified temple offerings.
+            <div class="faq-answer">
+              Choose <strong>8mm (LKR 1,750)</strong> if you prefer a lighter, finer bead for everyday wear, travel, or smaller hands. Choose <strong>10mm (LKR 2,750)</strong> for a richer weight and tactile grip between your thumb and fingers during seated meditation, chanting, or dignified temple offerings.
             </div>
           </details>
 
-          <details class="faq-item group rounded-2xl bg-white border border-hairline overflow-hidden">
-            <summary class="flex items-center justify-between gap-4 min-h-[56px] px-5 py-4 text-left font-medium text-[0.95rem] text-charcoal hover:bg-alabaster/70 transition-colors">
+          <details class="faq-item">
+            <summary>
               <span>Delivery fees &amp; times</span>
-              <span class="faq-plus w-7 h-7 rounded-full border border-hairline grid place-items-center text-sage shrink-0" aria-hidden="true">
+              <span class="faq-plus" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                   <path d="M12 5v14"/><path d="M5 12h14"/>
                 </svg>
               </span>
             </summary>
-            <div class="px-5 pb-5 pt-0.5 text-sm leading-relaxed text-muted border-t border-hairline/60">
-              Delivery charges apply per order: <strong class="font-medium text-charcoal">Colombo &amp; Suburbs — LKR 350</strong> (1–2 working days) and <strong class="font-medium text-charcoal">Outstation / Islandwide — LKR 450</strong> (2–4 working days). We accept Cash on Delivery and Bank Transfer confirmed via WhatsApp.
+            <div class="faq-answer">
+              Delivery charges apply per order: <strong>Colombo &amp; Suburbs — LKR 350</strong> (1–2 working days) and <strong>Outstation / Islandwide — LKR 450</strong> (2–4 working days). We accept Cash on Delivery and Bank Transfer confirmed via WhatsApp.
             </div>
           </details>
 
-          <details class="faq-item group rounded-2xl bg-white border border-hairline overflow-hidden">
-            <summary class="flex items-center justify-between gap-4 min-h-[56px] px-5 py-4 text-left font-medium text-[0.95rem] text-charcoal hover:bg-alabaster/70 transition-colors">
+          <details class="faq-item">
+            <summary>
               <span>Bulk orders for temples</span>
-              <span class="faq-plus w-7 h-7 rounded-full border border-hairline grid place-items-center text-sage shrink-0" aria-hidden="true">
+              <span class="faq-plus" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                   <path d="M12 5v14"/><path d="M5 12h14"/>
                 </svg>
               </span>
             </summary>
-            <div class="px-5 pb-5 pt-0.5 text-sm leading-relaxed text-muted border-t border-hairline/60">
+            <div class="faq-answer">
               Temple, monastery, Pirith, Kathina, and dana bulk orders are warmly welcomed. Please message us on WhatsApp with your preferred crystal varieties, bead sizes, and quantity—we offer considerate group pricing and careful packaging for sacred offerings.
             </div>
           </details>
@@ -612,888 +341,170 @@
     </section>
   </main>
 
-  <!-- =======================================================================
-       8. FOOTER
-       ======================================================================= -->
-  <footer class="bg-white border-t border-hairline">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-7 border-b border-hairline">
+  <!-- 8. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
         <div>
-          <p class="font-serif text-xl font-semibold text-charcoal" data-store-name>Prayer Beads</p>
-          <p class="mt-1 text-sm text-muted max-w-md">
+          <p class="footer-brand" data-store-name>Prayer Beads</p>
+          <p class="footer-tagline" data-store-tagline>
             Authentic natural crystal prayer beads imported directly from China for meditation, mindfulness, and sacred offerings across Sri Lanka.
           </p>
-          <p class="mt-2.5 inline-flex items-center gap-2 text-xs font-medium text-[#7D632F] bg-gold-soft border border-gold/25 px-3 py-1 rounded-full">
-            <span class="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true"></span>
+          <p class="footer-pill">
+            <span class="dot" aria-hidden="true"></span>
             Temple &amp; bulk orders are warmly welcome
           </p>
         </div>
 
-        <div class="flex flex-col sm:items-end gap-2.5">
+        <div class="footer-cta">
           <a
             id="footer-whatsapp-link"
             href="#collection"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-sage text-white text-sm font-medium hover:bg-sage-dark transition-colors tap-press"
+            class="btn btn-primary tap-press"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.82 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.83-.11-.42-.14-.97-.32-1.66-.62-2.93-1.26-4.84-4.21-4.98-4.4-.15-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.25.6.85 2.06.92 2.21.08.15.13.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.15.2-.3.39-.25.66-.15.27.1 1.72.81 2.01.96.3.15.49.22.56.34.08.13.08.72-.16 1.4Z"/>
             </svg>
             <span>Order via WhatsApp</span>
           </a>
-          <p class="text-xs text-muted">Orders via WhatsApp only · No card needed · COD / Bank Transfer</p>
+          <p class="footer-cta-note">Orders via WhatsApp only · No card needed · COD / Bank Transfer</p>
         </div>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-muted">
+      <div class="footer-bottom">
         <p>&copy; <span id="current-year">2026</span> <span data-store-name>Prayer Beads</span>. All rights reserved.</p>
-        <div class="flex items-center gap-4">
-          <a href="#collection" class="hover:text-charcoal transition-colors">Collection</a>
-          <a href="#craft" class="hover:text-charcoal transition-colors">Craft</a>
-          <a href="#faq" class="hover:text-charcoal transition-colors">FAQ</a>
+        <div class="footer-links">
+          <a href="#collection">Collection</a>
+          <a href="#craft">Craft</a>
+          <a href="#faq">FAQ</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- =======================================================================
-       9. FLOATING WHATSAPP CONTACT BUTTON (Bottom-Right, >= 52px tap target)
-       ======================================================================= -->
+  <!-- 9. Floating WhatsApp Button -->
   <a
     id="floating-whatsapp-btn"
     href="#collection"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Chat with us on WhatsApp"
-    class="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-40 w-14 h-14 rounded-full bg-[#1FA855] text-white border-2 border-white shadow-lg grid place-items-center hover:bg-[#199148] transition-colors tap-press"
-    style="margin-bottom: env(safe-area-inset-bottom);"
+    class="floating-whatsapp tap-press"
   >
     <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.82 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.83-.11-.42-.14-.97-.32-1.66-.62-2.93-1.26-4.84-4.21-4.98-4.4-.15-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.25.6.85 2.06.92 2.21.08.15.13.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.15.2-.3.39-.25.66-.15.27.1 1.72.81 2.01.96.3.15.49.22.56.34.08.13.08.72-.16 1.4Z"/>
     </svg>
   </a>
 
-  <!-- =======================================================================
-       10. INTERACTIVE ORDER & DELIVERY FEE DRAWER / MODAL
-       ======================================================================= -->
+  <!-- 10. Order & Delivery Fee Drawer / Modal -->
   <div
     id="order-modal"
-    class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1F2421]/55 p-0 sm:p-4"
+    class="order-modal"
     role="dialog"
     aria-modal="true"
     aria-labelledby="order-modal-title"
     aria-hidden="true"
   >
-    <!-- Clickable backdrop scrim -->
-    <div id="order-backdrop" class="absolute inset-0"></div>
+    <div id="order-backdrop" class="order-backdrop"></div>
 
-    <!-- Drawer Sheet -->
-    <div
-      id="order-sheet"
-      class="relative w-full sm:max-w-md max-h-[92vh] overflow-y-auto bg-alabaster rounded-t-3xl sm:rounded-2xl border border-hairline shadow-2xl safe-pb"
-    >
-      <!-- Mobile drag handle hint -->
-      <div class="sm:hidden flex justify-center pt-2.5 pb-1" aria-hidden="true">
-        <span class="w-10 h-1 rounded-full bg-hairline"></span>
-      </div>
+    <div id="order-sheet" class="order-sheet safe-pb">
+      <div class="sheet-handle" aria-hidden="true"><span></span></div>
 
-      <!-- Modal Header -->
-      <div class="sticky top-0 z-10 bg-alabaster border-b border-hairline px-5 py-3.5 flex items-center justify-between gap-3">
+      <div class="modal-header">
         <div>
-          <p class="text-[10px] uppercase tracking-[0.14em] text-gold font-medium">WhatsApp Order</p>
-          <h2 id="order-modal-title" class="font-serif text-lg font-semibold text-charcoal leading-tight">Confirm Your Mala</h2>
+          <p class="modal-eyebrow">WhatsApp Order</p>
+          <h2 id="order-modal-title" class="modal-title">Confirm Your Mala</h2>
         </div>
-        <button
-          id="order-close-btn"
-          type="button"
-          aria-label="Close order drawer"
-          class="w-11 h-11 rounded-full border border-hairline bg-white text-charcoal grid place-items-center hover:border-sage transition-colors tap-press shrink-0"
-        >
+        <button id="order-close-btn" type="button" aria-label="Close order drawer" class="modal-close-btn tap-press">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
           </svg>
         </button>
       </div>
 
-      <!-- Modal Body -->
-      <div class="px-5 py-4 space-y-5">
-        <!-- Selected Product Summary -->
-        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-hairline">
-          <div id="modal-img-wrap" class="w-16 h-16 aspect-square rounded-xl overflow-hidden bg-warm border border-hairline shrink-0">
-            <img id="modal-product-img" src="" alt="" class="w-full h-full object-cover" />
+      <div class="modal-body">
+        <div class="modal-product-card">
+          <div id="modal-img-wrap" class="modal-thumb">
+            <img id="modal-product-img" src="" alt="" />
           </div>
-          <div class="min-w-0 flex-1">
-            <h3 id="modal-product-name" class="font-serif text-[1rem] font-semibold text-charcoal leading-snug truncate"></h3>
-            <p class="mt-0.5 text-xs text-muted">
-              Bead size: <strong id="modal-bead-size" class="text-charcoal font-medium">8mm</strong>
-              <span class="mx-1.5 text-hairline">·</span>
-              108 Beads
+          <div class="modal-product-meta">
+            <h3 id="modal-product-name" class="modal-product-name"></h3>
+            <p class="modal-product-sub">
+              Bead size: <strong id="modal-bead-size">8mm</strong> · <span id="modal-bead-count">108</span> Beads
             </p>
-            <p id="modal-unit-price" class="mt-1 text-sm font-semibold text-sage tabular-nums">LKR 1,750</p>
+            <p id="modal-unit-price" class="modal-unit-price tabular-nums">LKR 1,750</p>
           </div>
         </div>
 
-        <!-- Quick Size Switch + Quantity Row -->
-        <div class="grid grid-cols-1 gap-4">
-          <!-- Bead Size inside drawer -->
-          <div>
-            <span class="block text-xs font-medium uppercase tracking-[0.08em] text-muted mb-2">Bead Size</span>
-            <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Choose bead size">
-              <button
-                type="button"
-                data-modal-size="8mm"
-                class="modal-size-btn min-h-[44px] rounded-xl border text-sm font-medium transition-colors tap-press tabular-nums"
-              >
-                8mm · LKR 1,750
-              </button>
-              <button
-                type="button"
-                data-modal-size="10mm"
-                class="modal-size-btn min-h-[44px] rounded-xl border text-sm font-medium transition-colors tap-press tabular-nums"
-              >
-                10mm · LKR 2,750
-              </button>
-            </div>
-          </div>
-
-          <!-- Quantity Selector -->
-          <div class="flex items-center justify-between gap-4 py-1">
-            <div>
-              <span class="block text-xs font-medium uppercase tracking-[0.08em] text-muted">Quantity</span>
-              <span class="text-xs text-muted">Strands (108 beads each)</span>
-            </div>
-            <div class="inline-flex items-center rounded-xl border border-hairline bg-white overflow-hidden">
-              <button
-                id="qty-minus"
-                type="button"
-                aria-label="Decrease quantity"
-                class="w-11 h-11 grid place-items-center text-lg font-medium text-charcoal hover:bg-warm transition-colors tap-press"
-              >−</button>
-              <span id="qty-value" class="w-11 text-center text-sm font-semibold text-charcoal tabular-nums" aria-live="polite">1</span>
-              <button
-                id="qty-plus"
-                type="button"
-                aria-label="Increase quantity"
-                class="w-11 h-11 grid place-items-center text-lg font-medium text-charcoal hover:bg-warm transition-colors tap-press"
-              >+</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Delivery Fee Selector -->
         <div>
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-medium uppercase tracking-[0.08em] text-muted">Delivery Area</span>
-            <span class="text-[11px] font-medium text-[#7D632F] bg-gold-soft px-2 py-0.5 rounded-full">Delivery fee applies</span>
+          <span class="field-label-upper">Bead Size</span>
+          <div id="modal-size-options" class="modal-size-grid" role="radiogroup" aria-label="Choose bead size"></div>
+        </div>
+
+        <div class="qty-row">
+          <div>
+            <span class="field-label-upper" style="margin-bottom: 0;">Quantity</span>
+            <span class="qty-sub">Strands (108 beads each)</span>
           </div>
-          <div id="delivery-options" class="space-y-2">
-            <!-- Populated from STORE_CONFIG.deliveryZones -->
+          <div class="qty-stepper">
+            <button id="qty-minus" type="button" aria-label="Decrease quantity" class="qty-btn tap-press">−</button>
+            <span id="qty-value" class="qty-value tabular-nums" aria-live="polite">1</span>
+            <button id="qty-plus" type="button" aria-label="Increase quantity" class="qty-btn tap-press">+</button>
           </div>
         </div>
 
-        <!-- Optional Customer Details -->
-        <div class="space-y-3 pt-1">
+        <div>
+          <div class="delivery-header">
+            <span class="field-label-upper" style="margin-bottom: 0;">Delivery Area</span>
+            <span class="delivery-badge">Delivery fee applies</span>
+          </div>
+          <div id="delivery-options" class="delivery-options"></div>
+        </div>
+
+        <div class="customer-fields">
           <div>
-            <label for="customer-name" class="block text-xs font-medium text-muted mb-1.5">
-              Your Name <span class="font-normal opacity-80">(Optional)</span>
+            <label for="customer-name" class="input-label">
+              Your Name <span class="input-optional">(Optional)</span>
             </label>
-            <input
-              id="customer-name"
-              type="text"
-              autocomplete="name"
-              placeholder="e.g. Nimal Perera"
-              class="w-full min-h-[44px] px-3.5 rounded-xl bg-white border border-hairline text-base text-charcoal placeholder:text-muted/60 focus:border-sage focus:outline-none"
-            />
+            <input id="customer-name" type="text" autocomplete="name" placeholder="e.g. Nimal Perera" class="text-input" />
           </div>
           <div>
-            <label for="customer-address" class="block text-xs font-medium text-muted mb-1.5">
-              Delivery Address / City <span class="font-normal opacity-80">(Optional)</span>
+            <label for="customer-address" class="input-label">
+              Delivery Address / City <span class="input-optional">(Optional)</span>
             </label>
-            <textarea
-              id="customer-address"
-              rows="2"
-              autocomplete="street-address"
-              placeholder="e.g. No. 12, Temple Road, Maharagama"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-base text-charcoal placeholder:text-muted/60 focus:border-sage focus:outline-none resize-none"
-            ></textarea>
+            <textarea id="customer-address" rows="2" autocomplete="street-address" placeholder="e.g. No. 12, Temple Road, Maharagama" class="text-area"></textarea>
           </div>
         </div>
 
-        <!-- Live Total Breakdown -->
-        <div class="rounded-2xl bg-white border border-hairline p-4 space-y-2 text-sm">
-          <div class="flex items-center justify-between text-muted">
+        <div class="summary-box">
+          <div class="summary-row">
             <span id="summary-subtotal-label">Subtotal (1 × 8mm)</span>
-            <span id="summary-subtotal" class="font-medium text-charcoal tabular-nums">LKR 1,750</span>
+            <strong id="summary-subtotal" class="tabular-nums">LKR 1,750</strong>
           </div>
-          <div class="flex items-center justify-between text-muted">
+          <div class="summary-row">
             <span id="summary-delivery-label">Delivery (Colombo &amp; Suburbs)</span>
-            <span id="summary-delivery" class="font-medium text-charcoal tabular-nums">LKR 350</span>
+            <strong id="summary-delivery" class="tabular-nums">LKR 350</strong>
           </div>
-          <div class="pt-2.5 mt-1 border-t border-hairline flex items-center justify-between">
-            <span class="font-semibold text-charcoal">Grand Total</span>
-            <span id="summary-total" class="font-serif text-xl font-semibold text-sage tabular-nums">LKR 2,100</span>
+          <div class="summary-total-row">
+            <span class="summary-total-label">Grand Total</span>
+            <span id="summary-total" class="summary-total-value tabular-nums">LKR 2,100</span>
           </div>
         </div>
 
-        <!-- Confirm & Order on WhatsApp CTA -->
-        <button
-          id="confirm-whatsapp-btn"
-          type="button"
-          class="w-full min-h-[50px] px-5 rounded-full bg-sage text-white text-[0.95rem] font-medium flex items-center justify-center gap-2.5 hover:bg-sage-dark transition-colors tap-press"
-        >
+        <button id="confirm-whatsapp-btn" type="button" class="btn btn-primary btn-confirm tap-press">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.82 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.83-.11-.42-.14-.97-.32-1.66-.62-2.93-1.26-4.84-4.21-4.98-4.4-.15-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.25.6.85 2.06.92 2.21.08.15.13.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.15.2-.3.39-.25.66-.15.27.1 1.72.81 2.01.96.3.15.49.22.56.34.08.13.08.72-.16 1.4Z"/>
           </svg>
           <span>Confirm &amp; Order on WhatsApp</span>
         </button>
 
-        <p class="text-[11px] text-center text-muted leading-relaxed">
+        <p class="modal-note">
           No card or online payment needed. Orders are completed only on WhatsApp — pay via Cash on Delivery or Bank Transfer.
         </p>
       </div>
     </div>
   </div>
-
-  <!-- =======================================================================
-       11. EDITABLE CONFIGURATION & LIGHTWEIGHT VANILLA JS
-       ======================================================================= -->
-  <script>
-    /**
-     * =========================================================================
-     * STORE_CONFIG — Edit all store settings, prices, delivery fees & products
-     * =========================================================================
-     * Replace `whatsappNumber` with your real Sri Lanka WhatsApp number in
-     * international format WITHOUT "+" or spaces (e.g. "94771234567").
-     */
-    const STORE_CONFIG = {
-      storeName: "Prayer Beads",
-      countryLabel: "Sri Lanka",
-      whatsappNumber: "94770000000", // <-- REPLACE with your real WhatsApp number
-      currency: "LKR",
-      beadCount: 108,
-      defaultSize: "8mm",
-      preloaderMaxMs: 2500, // Strict safety fallback so slow 3G users are never stuck
-
-      // Prices per strand in LKR by bead size
-      prices: {
-        "8mm": 1750,
-        "10mm": 2750,
-      },
-
-      // Delivery fee options shown inside the Order Drawer
-      deliveryZones: [
-        {
-          id: "colombo",
-          label: "Colombo & Suburbs",
-          fee: 350,
-          eta: "1–2 working days",
-        },
-        {
-          id: "outstation",
-          label: "Outstation / Islandwide",
-          fee: 450,
-          eta: "2–4 working days",
-        },
-      ],
-
-      // Featured group flatlay image in the "Craft & Quality" section
-      showcaseImage: "images/collection-showcase.jpg",
-
-      // 6 Crystal Prayer Bead Products
-      // Swap any `image` path with your preferred photo file or external URL.
-      products: [
-        {
-          id: "amethyst",
-          name: "Amethyst Crystal Prayer Beads",
-          benefit: "Calmness, intuition & deep meditation",
-          image: "images/amethyst.jpg",
-          swatch: "#6E6D8C",
-          tag: "Meditation",
-        },
-        {
-          id: "clear-quartz",
-          name: "Clear Quartz Prayer Beads",
-          benefit: "Amplification, clarity & temple offerings",
-          image: "images/clear-quartz.jpg",
-          swatch: "#DCE2E4",
-          tag: "Temple Offering",
-        },
-        {
-          id: "rose-quartz",
-          name: "Rose Quartz Prayer Beads",
-          benefit: "Compassion, harmony & emotional balance",
-          image: "images/rose-quartz.jpg",
-          swatch: "#A8242F",
-          tag: "Compassion",
-        },
-        {
-          id: "tigers-eye",
-          name: "Tiger’s Eye Prayer Beads",
-          benefit: "Grounding, focus & protective energy",
-          image: "images/tigers-eye.jpg",
-          swatch: "#3D6A45",
-          tag: "Focus",
-        },
-        {
-          id: "citrine",
-          name: "Citrine Crystal Prayer Beads",
-          benefit: "Abundance, positivity & mental clarity",
-          image: "images/citrine.jpg",
-          swatch: "#C68A2C",
-          tag: "Positivity",
-        },
-        {
-          id: "black-obsidian",
-          name: "Black Obsidian Prayer Beads",
-          benefit: "Shielding, grounding & releasing negativity",
-          image: "images/black-obsidian.jpg",
-          swatch: "#3B6C82",
-          tag: "Protection",
-        },
-      ],
-    };
-
-    /* -----------------------------------------------------------------------
-       Utility Helpers
-       ----------------------------------------------------------------------- */
-    const formatLKR = (amount) =>
-      `${STORE_CONFIG.currency} ${Number(amount).toLocaleString("en-LK")}`;
-
-    const buildWhatsAppUrl = (text) =>
-      `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
-
-    const escapeHtml = (str) =>
-      String(str).replace(/[&<>"']/g, (ch) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      }[ch]));
-
-    /* -----------------------------------------------------------------------
-       Preloader Fade-Out (window.load + strict 2.5s safety fallback)
-       ----------------------------------------------------------------------- */
-    (function initPreloader() {
-      const preloader = document.getElementById("page-preloader");
-      if (!preloader) return;
-      let dismissed = false;
-
-      const hidePreloader = () => {
-        if (dismissed) return;
-        dismissed = true;
-        preloader.classList.add("is-hidden");
-        window.setTimeout(() => {
-          if (preloader.parentNode) preloader.style.display = "none";
-        }, 480);
-      };
-
-      if (document.readyState === "complete") {
-        window.requestAnimationFrame(hidePreloader);
-      } else {
-        window.addEventListener("load", hidePreloader, { once: true });
-      }
-
-      // Strict safety timeout so slow mobile connections never stay stuck
-      window.setTimeout(hidePreloader, STORE_CONFIG.preloaderMaxMs);
-    })();
-
-    /* -----------------------------------------------------------------------
-       Styled Image Fallback & Reveal Handlers (Global for inline attributes)
-       ----------------------------------------------------------------------- */
-    function handleImageLoad(img) {
-      img.classList.add("is-visible");
-      const wrap = img.closest(".img-skeleton");
-      if (wrap) wrap.classList.add("is-loaded");
-    }
-
-    function handleImageError(img, title, swatchColor) {
-      const wrap = img.closest(".img-skeleton");
-      if (!wrap || wrap.dataset.fallbackApplied === "true") return;
-      wrap.dataset.fallbackApplied = "true";
-      wrap.classList.add("is-fallback");
-      img.style.display = "none";
-
-      const safeTitle = escapeHtml(title || STORE_CONFIG.storeName);
-      const safeSwatch = swatchColor || "#4A5D4E";
-
-      const fallback = document.createElement("div");
-      fallback.className = "w-full h-full flex flex-col items-center justify-center p-6 text-center bg-warm";
-      fallback.innerHTML = `
-        <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <circle cx="32" cy="29" r="19" stroke="${safeSwatch}" stroke-width="4.5" stroke-dasharray="1 6.5" stroke-linecap="round"/>
-          <circle cx="32" cy="49" r="3" fill="#C5A059"/>
-          <path d="M30 52L27 60H37L34 52" stroke="#C5A059" stroke-width="1.4" stroke-linejoin="round"/>
-        </svg>
-        <p class="mt-3 font-serif text-sm font-semibold text-charcoal leading-snug">${safeTitle}</p>
-        <p class="mt-1 text-[11px] uppercase tracking-[0.12em] text-muted">${STORE_CONFIG.beadCount} Natural Crystal Beads</p>
-      `;
-      wrap.appendChild(fallback);
-    }
-
-    /* -----------------------------------------------------------------------
-       Application State
-       ----------------------------------------------------------------------- */
-    const selectedSizes = {};
-    STORE_CONFIG.products.forEach((p) => {
-      selectedSizes[p.id] = STORE_CONFIG.defaultSize;
-    });
-
-    const orderState = {
-      productId: null,
-      size: STORE_CONFIG.defaultSize,
-      qty: 1,
-      zoneId: STORE_CONFIG.deliveryZones[0].id,
-      lastFocusedEl: null,
-    };
-
-    /* -----------------------------------------------------------------------
-       Populate Brand Name & General WhatsApp Contact Links
-       ----------------------------------------------------------------------- */
-    function initStaticBindings() {
-      document.querySelectorAll("[data-store-name]").forEach((el) => {
-        el.textContent = STORE_CONFIG.storeName;
-      });
-      const yearEl = document.getElementById("current-year");
-      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-      const generalMsg = `Ayubowan ${STORE_CONFIG.storeName}! I would like to inquire about your natural crystal 108-bead prayer malas.`;
-      const bulkMsg = `Ayubowan ${STORE_CONFIG.storeName}! I would like to inquire about bulk / temple orders for your natural crystal prayer beads.`;
-
-      const generalHref = buildWhatsAppUrl(generalMsg);
-      ["header-whatsapp-btn", "footer-whatsapp-link", "floating-whatsapp-btn"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.href = generalHref;
-      });
-
-      const craftLink = document.getElementById("craft-whatsapp-link");
-      if (craftLink) craftLink.href = buildWhatsAppUrl(bulkMsg);
-
-      // Hero image reveal & fallback
-      const heroImg = document.getElementById("hero-image");
-      if (heroImg) {
-        if (heroImg.complete) {
-          if (heroImg.naturalWidth > 0) {
-            handleImageLoad(heroImg);
-          } else {
-            handleImageError(heroImg, "Authentic Crystal Prayer Beads", "#4A5D4E");
-          }
-        } else {
-          heroImg.addEventListener("load", () => handleImageLoad(heroImg), { once: true });
-          heroImg.addEventListener("error", () =>
-            handleImageError(heroImg, "Authentic Crystal Prayer Beads", "#4A5D4E"),
-            { once: true }
-          );
-        }
-      }
-
-      // Showcase image reveal & fallback
-      const showcaseImg = document.getElementById("showcase-image");
-      if (showcaseImg) {
-        showcaseImg.src = STORE_CONFIG.showcaseImage;
-        if (showcaseImg.complete) {
-          if (showcaseImg.naturalWidth > 0) {
-            handleImageLoad(showcaseImg);
-          } else {
-            handleImageError(showcaseImg, "Natural Crystal Mala Collection", "#4A5D4E");
-          }
-        } else {
-          showcaseImg.addEventListener("load", () => handleImageLoad(showcaseImg), { once: true });
-          showcaseImg.addEventListener("error", () =>
-            handleImageError(showcaseImg, "Natural Crystal Mala Collection", "#4A5D4E"),
-            { once: true }
-          );
-        }
-      }
-    }
-
-    /* -----------------------------------------------------------------------
-       Render Product Catalog Grid
-       ----------------------------------------------------------------------- */
-    function renderProducts() {
-      const grid = document.getElementById("product-grid");
-      if (!grid) return;
-
-      const sizeKeys = Object.keys(STORE_CONFIG.prices);
-
-      grid.innerHTML = STORE_CONFIG.products.map((product) => {
-        const activeSize = selectedSizes[product.id];
-        const price = STORE_CONFIG.prices[activeSize];
-        const safeName = escapeHtml(product.name);
-        const safeBenefit = escapeHtml(product.benefit);
-        const safeTag = escapeHtml(product.tag);
-
-        const sizeButtonsHtml = sizeKeys.map((size) => {
-          const isActive = size === activeSize;
-          return `
-            <button
-              type="button"
-              data-product-id="${escapeHtml(product.id)}"
-              data-size="${escapeHtml(size)}"
-              aria-pressed="${isActive ? "true" : "false"}"
-              class="size-toggle-btn min-h-[44px] flex-1 rounded-lg text-sm font-medium transition-colors tap-press ${
-                isActive
-                  ? "bg-white text-charcoal shadow-sm border border-gold/60"
-                  : "text-muted hover:text-charcoal border border-transparent"
-              }"
-            >
-              ${escapeHtml(size)}
-            </button>
-          `;
-        }).join("");
-
-        return `
-          <article
-            class="group flex flex-col"
-            data-card-id="${escapeHtml(product.id)}"
-          >
-            <!-- Frameless aspect-square product image (zero layout shift) -->
-            <div class="img-skeleton aspect-square w-full rounded-2xl overflow-hidden">
-              <img
-                src="${escapeHtml(product.image)}"
-                alt="${safeName} — ${STORE_CONFIG.beadCount} beads"
-                width="640"
-                height="640"
-                loading="lazy"
-                decoding="async"
-                data-product-title="${safeName}"
-                data-product-swatch="${escapeHtml(product.swatch)}"
-                class="product-img w-full h-full object-cover group-hover:scale-[1.03]"
-              />
-              <span class="pointer-events-none absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-alabaster/[0.94] text-[11px] font-medium text-charcoal">
-                <span class="w-2 h-2 rounded-full border border-charcoal/15" style="background-color: ${escapeHtml(product.swatch)};" aria-hidden="true"></span>
-                <span>${STORE_CONFIG.beadCount} Beads</span>
-              </span>
-              <span class="pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded-full bg-alabaster/[0.94] text-[10px] uppercase tracking-[0.08em] font-medium text-muted">
-                ${safeTag}
-              </span>
-            </div>
-
-            <!-- Open Product Details directly on page background (no card box) -->
-            <div class="flex flex-col flex-1 pt-4">
-              <div class="mb-4">
-                <h3 class="font-serif text-[1.2rem] font-semibold text-charcoal leading-snug">${safeName}</h3>
-                <p class="mt-1 text-sm text-muted leading-relaxed">${safeBenefit}</p>
-              </div>
-
-              <!-- Size Toggle & Dynamic Price -->
-              <div class="mt-auto pt-3.5 border-t border-hairline space-y-3.5">
-                <div class="flex items-center justify-between gap-3">
-                  <span class="text-xs uppercase tracking-[0.08em] text-muted font-medium">Size</span>
-                  <div class="inline-flex items-center p-1 rounded-xl bg-warm border border-hairline w-[156px]" role="group" aria-label="Select bead size for ${safeName}">
-                    ${sizeButtonsHtml}
-                  </div>
-                </div>
-
-                <div class="flex items-baseline justify-between gap-2">
-                  <span class="text-xs text-muted">Price (<span class="card-size-label">${escapeHtml(activeSize)}</span>)</span>
-                  <p class="card-price text-xl font-semibold text-charcoal tabular-nums">${formatLKR(price)}</p>
-                </div>
-
-                <button
-                  type="button"
-                  data-order-product="${escapeHtml(product.id)}"
-                  class="order-open-btn w-full min-h-[46px] px-4 rounded-full bg-sage text-white text-sm font-medium inline-flex items-center justify-center gap-2 hover:bg-sage-dark transition-colors tap-press"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.82 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.83-.11-.42-.14-.97-.32-1.66-.62-2.93-1.26-4.84-4.21-4.98-4.4-.15-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.25.6.85 2.06.92 2.21.08.15.13.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.15.2-.3.39-.25.66-.15.27.1 1.72.81 2.01.96.3.15.49.22.56.34.08.13.08.72-.16 1.4Z"/>
-                  </svg>
-                  <span>Order via WhatsApp</span>
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      // Bind safe load/error handlers (handles lazy-loaded and already-cached images)
-      grid.querySelectorAll("img.product-img").forEach((img) => {
-        const title = img.dataset.productTitle;
-        const swatch = img.dataset.productSwatch;
-        if (img.complete) {
-          if (img.naturalWidth > 0) {
-            handleImageLoad(img);
-          } else {
-            handleImageError(img, title, swatch);
-          }
-        } else {
-          img.addEventListener("load", () => handleImageLoad(img), { once: true });
-          img.addEventListener("error", () => handleImageError(img, title, swatch), { once: true });
-        }
-      });
-
-      // Delegate size toggle and order button clicks
-      grid.addEventListener("click", (event) => {
-        const sizeBtn = event.target.closest(".size-toggle-btn");
-        if (sizeBtn) {
-          const productId = sizeBtn.dataset.productId;
-          const newSize = sizeBtn.dataset.size;
-          updateCardSize(productId, newSize);
-          return;
-        }
-        const orderBtn = event.target.closest(".order-open-btn");
-        if (orderBtn) {
-          openOrderModal(orderBtn.dataset.orderProduct, orderBtn);
-        }
-      });
-    }
-
-    function updateCardSize(productId, newSize) {
-      if (!STORE_CONFIG.prices[newSize]) return;
-      selectedSizes[productId] = newSize;
-
-      const card = document.querySelector(`[data-card-id="${productId}"]`);
-      if (!card) return;
-
-      card.querySelectorAll(".size-toggle-btn").forEach((btn) => {
-        const active = btn.dataset.size === newSize;
-        btn.setAttribute("aria-pressed", active ? "true" : "false");
-        btn.className = `size-toggle-btn min-h-[44px] flex-1 rounded-lg text-sm font-medium transition-colors tap-press ${
-          active
-            ? "bg-white text-charcoal shadow-sm border border-gold/60"
-            : "text-muted hover:text-charcoal border border-transparent"
-        }`;
-      });
-
-      const priceEl = card.querySelector(".card-price");
-      const sizeLabel = card.querySelector(".card-size-label");
-      if (priceEl) priceEl.textContent = formatLKR(STORE_CONFIG.prices[newSize]);
-      if (sizeLabel) sizeLabel.textContent = newSize;
-    }
-
-    /* -----------------------------------------------------------------------
-       Order & Delivery Fee Drawer / Modal
-       ----------------------------------------------------------------------- */
-    function renderDeliveryOptions() {
-      const container = document.getElementById("delivery-options");
-      if (!container) return;
-
-      container.innerHTML = STORE_CONFIG.deliveryZones.map((zone, idx) => `
-        <label class="delivery-option block cursor-pointer">
-          <input
-            type="radio"
-            name="delivery-zone"
-            value="${escapeHtml(zone.id)}"
-            class="sr-only"
-            ${idx === 0 ? "checked" : ""}
-          />
-          <div class="delivery-card min-h-[52px] px-3.5 py-2.5 rounded-xl bg-white border border-hairline flex items-center justify-between gap-3 transition-colors">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="radio-dot w-4 h-4 rounded-full border-2 border-hairline bg-white shrink-0 transition-colors" aria-hidden="true"></span>
-              <div class="min-w-0">
-                <span class="block text-sm font-medium text-charcoal">${escapeHtml(zone.label)}</span>
-                <span class="block text-[11px] text-muted">${escapeHtml(zone.eta)}</span>
-              </div>
-            </div>
-            <span class="text-sm font-semibold text-charcoal whitespace-nowrap tabular-nums">+ ${formatLKR(zone.fee)}</span>
-          </div>
-        </label>
-      `).join("");
-
-      container.addEventListener("change", (event) => {
-        if (event.target && event.target.name === "delivery-zone") {
-          orderState.zoneId = event.target.value;
-          updateOrderSummary();
-        }
-      });
-    }
-
-    function getActiveProduct() {
-      return STORE_CONFIG.products.find((p) => p.id === orderState.productId);
-    }
-
-    function getActiveZone() {
-      return (
-        STORE_CONFIG.deliveryZones.find((z) => z.id === orderState.zoneId) ||
-        STORE_CONFIG.deliveryZones[0]
-      );
-    }
-
-    function updateModalSizeButtons() {
-      document.querySelectorAll(".modal-size-btn").forEach((btn) => {
-        const size = btn.dataset.modalSize;
-        const price = STORE_CONFIG.prices[size];
-        const active = size === orderState.size;
-        btn.textContent = `${size} · ${formatLKR(price)}`;
-        btn.setAttribute("aria-pressed", active ? "true" : "false");
-        btn.className = `modal-size-btn min-h-[44px] rounded-xl border text-sm font-medium transition-colors tap-press tabular-nums ${
-          active
-            ? "bg-sage-tint border-sage text-charcoal"
-            : "bg-white border-hairline text-muted hover:text-charcoal"
-        }`;
-      });
-    }
-
-    function updateOrderSummary() {
-      const product = getActiveProduct();
-      if (!product) return;
-      const zone = getActiveZone();
-      const unitPrice = STORE_CONFIG.prices[orderState.size];
-      const subtotal = unitPrice * orderState.qty;
-      const grandTotal = subtotal + zone.fee;
-
-      document.getElementById("modal-bead-size").textContent = orderState.size;
-      document.getElementById("modal-unit-price").textContent = formatLKR(unitPrice);
-      document.getElementById("qty-value").textContent = String(orderState.qty);
-
-      document.getElementById("summary-subtotal-label").textContent =
-        `Subtotal (${orderState.qty} × ${orderState.size})`;
-      document.getElementById("summary-subtotal").textContent = formatLKR(subtotal);
-
-      document.getElementById("summary-delivery-label").textContent =
-        `Delivery (${zone.label})`;
-      document.getElementById("summary-delivery").textContent = formatLKR(zone.fee);
-
-      document.getElementById("summary-total").textContent = formatLKR(grandTotal);
-
-      const minusBtn = document.getElementById("qty-minus");
-      if (minusBtn) minusBtn.disabled = orderState.qty <= 1;
-      if (minusBtn) minusBtn.classList.toggle("opacity-40", orderState.qty <= 1);
-
-      updateModalSizeButtons();
-    }
-
-    function openOrderModal(productId, triggerEl) {
-      const product = STORE_CONFIG.products.find((p) => p.id === productId);
-      if (!product) return;
-
-      orderState.productId = product.id;
-      orderState.size = selectedSizes[product.id] || STORE_CONFIG.defaultSize;
-      orderState.qty = 1;
-      orderState.lastFocusedEl = triggerEl || document.activeElement;
-
-      document.getElementById("modal-product-name").textContent = product.name;
-
-      // Update thumbnail safely with fallback
-      const imgWrap = document.getElementById("modal-img-wrap");
-      imgWrap.innerHTML = "";
-      const thumb = document.createElement("img");
-      thumb.id = "modal-product-img";
-      thumb.src = product.image;
-      thumb.alt = product.name;
-      thumb.className = "w-full h-full object-cover";
-      thumb.onerror = () => {
-        imgWrap.innerHTML = `
-          <div class="w-full h-full grid place-items-center bg-warm">
-            <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <circle cx="32" cy="30" r="18" stroke="${escapeHtml(product.swatch)}" stroke-width="5" stroke-dasharray="1 7" stroke-linecap="round"/>
-              <circle cx="32" cy="49" r="3" fill="#C5A059"/>
-            </svg>
-          </div>
-        `;
-      };
-      imgWrap.appendChild(thumb);
-
-      // Sync radio selection
-      const activeRadio = document.querySelector(`input[name="delivery-zone"][value="${orderState.zoneId}"]`);
-      if (activeRadio) activeRadio.checked = true;
-
-      updateOrderSummary();
-
-      const modal = document.getElementById("order-modal");
-      modal.classList.add("is-open");
-      modal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-
-      // Move focus inside modal for accessibility
-      window.setTimeout(() => {
-        const closeBtn = document.getElementById("order-close-btn");
-        if (closeBtn) closeBtn.focus();
-      }, 60);
-    }
-
-    function closeOrderModal() {
-      const modal = document.getElementById("order-modal");
-      modal.classList.remove("is-open");
-      modal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-
-      if (orderState.lastFocusedEl && typeof orderState.lastFocusedEl.focus === "function") {
-        orderState.lastFocusedEl.focus();
-      }
-    }
-
-    function confirmOrderOnWhatsApp() {
-      const product = getActiveProduct();
-      if (!product) return;
-
-      const zone = getActiveZone();
-      const unitPrice = STORE_CONFIG.prices[orderState.size];
-      const subtotal = unitPrice * orderState.qty;
-      const grandTotal = subtotal + zone.fee;
-
-      const name = document.getElementById("customer-name").value.trim();
-      const address = document.getElementById("customer-address").value.trim();
-
-      const lines = [
-        `Ayubowan ${STORE_CONFIG.storeName}! I would like to place an order:`,
-        "",
-        `Product: ${product.name}`,
-        `Bead Size: ${orderState.size} (${STORE_CONFIG.beadCount} beads)`,
-        `Unit Price: ${formatLKR(unitPrice)}`,
-        `Quantity: ${orderState.qty}`,
-        `Subtotal: ${formatLKR(subtotal)}`,
-        `Delivery (${zone.label}): ${formatLKR(zone.fee)}`,
-        `Grand Total: ${formatLKR(grandTotal)}`,
-      ];
-
-      if (name) lines.push(`Name: ${name}`);
-      if (address) lines.push(`Address / City: ${address}`);
-
-      lines.push("", "Please confirm availability and payment option (Cash on Delivery / Bank Transfer). Thank you!");
-
-      const url = buildWhatsAppUrl(lines.join("\n"));
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-
-    function initModalControls() {
-      document.getElementById("order-close-btn").addEventListener("click", closeOrderModal);
-      document.getElementById("order-backdrop").addEventListener("click", closeOrderModal);
-
-      document.getElementById("qty-minus").addEventListener("click", () => {
-        if (orderState.qty > 1) {
-          orderState.qty -= 1;
-          updateOrderSummary();
-        }
-      });
-
-      document.getElementById("qty-plus").addEventListener("click", () => {
-        if (orderState.qty < 99) {
-          orderState.qty += 1;
-          updateOrderSummary();
-        }
-      });
-
-      document.querySelectorAll(".modal-size-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const size = btn.dataset.modalSize;
-          if (!STORE_CONFIG.prices[size]) return;
-          orderState.size = size;
-          if (orderState.productId) updateCardSize(orderState.productId, size);
-          updateOrderSummary();
-        });
-      });
-
-      document.getElementById("confirm-whatsapp-btn").addEventListener("click", confirmOrderOnWhatsApp);
-
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-          const modal = document.getElementById("order-modal");
-          if (modal && modal.classList.contains("is-open")) {
-            closeOrderModal();
-          }
-        }
-      });
-    }
-
-    /* -----------------------------------------------------------------------
-       Bootstrap
-       ----------------------------------------------------------------------- */
-    initStaticBindings();
-    renderProducts();
-    renderDeliveryOptions();
-    initModalControls();
-  </script>
 </body>
 </html>
