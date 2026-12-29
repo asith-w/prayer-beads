@@ -103,13 +103,42 @@ function initPreloader() {
     }, 480);
   };
 
-  if (document.readyState === 'complete') {
+  if (document.readyState === 'interactive' || document.readyState === 'complete') {
     window.requestAnimationFrame(hidePreloader);
   } else {
+    document.addEventListener('DOMContentLoaded', hidePreloader, { once: true });
     window.addEventListener('load', hidePreloader, { once: true });
   }
 
-  window.setTimeout(hidePreloader, config.preloaderMaxMs || 2500);
+  window.setTimeout(hidePreloader, config.preloaderMaxMs || 1500);
+}
+
+/* -------------------------------------------------------------------------
+   Mobile Navigation Menu Toggle
+   ------------------------------------------------------------------------- */
+function initMobileMenu() {
+  const toggleBtn = document.getElementById('mobile-menu-btn');
+  const panel = document.getElementById('mobile-nav-panel');
+  if (!toggleBtn || !panel) return;
+
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+  };
+
+  toggleBtn.addEventListener('click', () => {
+    setOpen(panel.hidden);
+  });
+
+  panel.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden) {
+      setOpen(false);
+    }
+  });
 }
 
 /* -------------------------------------------------------------------------
@@ -777,6 +806,7 @@ function initModalControls() {
    Bootstrap
    ------------------------------------------------------------------------- */
 initPreloader();
+initMobileMenu();
 initStaticBindings();
 renderFilters();
 initGridEvents();

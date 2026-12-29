@@ -66,8 +66,25 @@
           </svg>
           <span>WhatsApp</span>
         </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="menu-toggle-btn tap-press"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>
+          </svg>
+        </button>
       </nav>
     </div>
+    <nav id="mobile-nav-panel" class="mobile-nav-panel" aria-label="Mobile navigation" hidden>
+      <a href="#collection" class="mobile-nav-link">Collection</a>
+      <a href="#craft" class="mobile-nav-link">Craft &amp; Quality</a>
+      <a href="#faq" class="mobile-nav-link">FAQ</a>
+    </nav>
   </header>
 
   <main id="top">
@@ -411,7 +428,7 @@
   >
     <div id="order-backdrop" class="order-backdrop"></div>
 
-    <div id="order-sheet" class="order-sheet safe-pb">
+    <div id="order-sheet" class="order-sheet">
       <div class="sheet-handle" aria-hidden="true"><span></span></div>
 
       <div class="modal-header">
@@ -476,11 +493,13 @@
             <label for="customer-address" class="input-label">
               Delivery Address / City <span class="input-optional">(Optional)</span>
             </label>
-            <textarea id="customer-address" rows="2" autocomplete="street-address" placeholder="e.g. No. 12, Temple Road, Maharagama" class="text-area"></textarea>
+            <textarea id="customer-address" rows="2" autocomplete="street-address" placeholder="e.g. 12 Temple Rd, Maharagama" class="text-area"></textarea>
           </div>
         </div>
+      </div>
 
-        <div class="summary-box">
+      <div class="modal-footer">
+        <div class="modal-summary-compact">
           <div class="summary-row">
             <span id="summary-subtotal-label">Subtotal (1 × 8mm)</span>
             <strong id="summary-subtotal" class="tabular-nums">LKR 1,750</strong>
@@ -503,7 +522,7 @@
         </button>
 
         <p class="modal-note">
-          No card or online payment needed. Orders are completed only on WhatsApp — pay via Cash on Delivery or Bank Transfer.
+          No card needed · Pay via Cash on Delivery or Bank Transfer on WhatsApp.
         </p>
       </div>
     </div>
