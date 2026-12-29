@@ -126,74 +126,7 @@ img {
 }
 
 /* ==========================================================================
-   1. Branded CSS-Only Preloader
-   ========================================================================== */
-#page-preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.875rem;
-  background-color: var(--bg-alabaster);
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.42s ease, visibility 0.42s ease;
-}
-
-#page-preloader.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.preloader-emblem {
-  position: relative;
-  width: 68px;
-  height: 68px;
-  display: grid;
-  place-items: center;
-  color: var(--accent-sage);
-  animation: gentlePulse 1.9s ease-in-out infinite;
-}
-
-.preloader-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-full);
-  border: 1.5px solid rgba(197, 160, 89, 0.35);
-  border-top-color: var(--accent-gold);
-  animation: slowSpin 2.4s linear infinite;
-}
-
-.preloader-brand {
-  font-family: var(--font-serif);
-  font-size: 1.375rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--text-charcoal);
-}
-
-.preloader-text {
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-@keyframes gentlePulse {
-  0%, 100% { transform: scale(0.95); opacity: 0.82; }
-  50% { transform: scale(1.04); opacity: 1; }
-}
-
-@keyframes slowSpin {
-  to { transform: rotate(360deg); }
-}
-
-/* ==========================================================================
-   2. Header
+   1. Header
    ========================================================================== */
 .site-header {
   position: sticky;

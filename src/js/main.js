@@ -87,33 +87,6 @@ const orderState = {
 };
 
 /* -------------------------------------------------------------------------
-   Preloader
-   ------------------------------------------------------------------------- */
-function initPreloader() {
-  const preloader = document.getElementById('page-preloader');
-  if (!preloader) return;
-  let dismissed = false;
-
-  const hidePreloader = () => {
-    if (dismissed) return;
-    dismissed = true;
-    preloader.classList.add('is-hidden');
-    window.setTimeout(() => {
-      if (preloader.parentNode) preloader.style.display = 'none';
-    }, 480);
-  };
-
-  if (document.readyState === 'interactive' || document.readyState === 'complete') {
-    window.requestAnimationFrame(hidePreloader);
-  } else {
-    document.addEventListener('DOMContentLoaded', hidePreloader, { once: true });
-    window.addEventListener('load', hidePreloader, { once: true });
-  }
-
-  window.setTimeout(hidePreloader, config.preloaderMaxMs || 1500);
-}
-
-/* -------------------------------------------------------------------------
    Mobile Navigation Menu Toggle
    ------------------------------------------------------------------------- */
 function initMobileMenu() {
@@ -805,7 +778,6 @@ function initModalControls() {
 /* -------------------------------------------------------------------------
    Bootstrap
    ------------------------------------------------------------------------- */
-initPreloader();
 initMobileMenu();
 initStaticBindings();
 renderFilters();
